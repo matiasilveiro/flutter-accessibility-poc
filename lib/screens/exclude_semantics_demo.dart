@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/transaction.dart';
+import '../previews/local_semantics_debugger.dart';
 
 class ExcludeSemanticsDemo extends StatelessWidget {
   const ExcludeSemanticsDemo({super.key});
@@ -86,3 +87,6 @@ class _TransactionItem extends StatelessWidget {
     );
   }
 }
+
+@SemanticsPreviews(group: 'Exclude Semantics')
+Widget excludeSemanticsDemoPreview() => const ExcludeSemanticsDemo();

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
 import '../models/transaction.dart';
+import '../previews/local_semantics_debugger.dart';
 
 class SemanticsHierarchyDemo extends StatelessWidget {
   const SemanticsHierarchyDemo({super.key});
@@ -85,3 +86,6 @@ class _TransactionItem extends StatelessWidget {
     );
   }
 }
+
+@SemanticsPreviews(group: 'Hierarchy Semantics')
+Widget semanticsHierarchyDemoPreview() => const SemanticsHierarchyDemo();

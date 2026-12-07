@@ -22,6 +22,17 @@ In this sample project, you’ll learn how to add basic accessibility elements t
 *Disclaimer:* Most of the text in this README is extracted
 from [here](https://code.pieces.app/blog/flutter-app-accessibility).
 
+### Development Setup (FVM)
+
+This repository pins Flutter `3.47.8` using [FVM](https://fvm.app/) (`.fvmrc`).
+
+```bash
+fvm install
+fvm flutter pub get
+fvm flutter run
+fvm flutter test
+```
+
 ### Built-in Flutter accessibility
 
 Flutter has great built-in accessibility support. By making an app with Flutter, you get:
@@ -70,12 +81,11 @@ this text scale factor to make sure that the text within your app scales properl
 The built-in `Text` widget automatically handles the changing text size calculations based on the device's text scale
 factor.
 
-Flutter has a textScaleFactor property which is multiplied by the set/default font size to calculate the text's new
-font size. That property is obtained from the `MediaQuery.of(context).textScaleFactor`.
+Flutter has a `TextScaler` property obtained from `MediaQuery.textScalerOf(context)` (replacing the deprecated `textScaleFactor`), which scales font sizes based on the user's accessibility settings.
 
 Note that if you’re using a `RichText` Flutter widget, it won't support automatic text scaling. You’ll need to
 explicitly
-pass the `textScaleFactor` from the `MediaQuery` to the `RichText` widget’s `textScaleFactor` parameter.
+pass the `textScaler` from `MediaQuery.textScalerOf(context)` to the `RichText` widget’s `textScaler` parameter.
 
 ### Contrast
 
@@ -181,7 +191,7 @@ Dyslexia accessibility studies aren’t sure if the most popular font for Dyslex
 read faster. Most people prefer Verdana, Helvetica, or any Sans font. To select such a font family, you can use the
 Google fonts package or import manually your own fonts.
 
-For example, in Flutter you can run `flutter pub add google_fonts` from terminal to add the Google Fonts package into
+For example, in Flutter you can run `fvm flutter pub add google_fonts` from terminal to add the Google Fonts package into
 your app, and change the default font to a more suitable one. See this example, on the left, you see the standard font
 for iOS, on the right OpenSans:
 

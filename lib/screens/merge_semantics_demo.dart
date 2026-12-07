@@ -55,7 +55,6 @@ class _TransactionItem extends StatelessWidget {
   final bool fancyAccessibility;
 
   const _TransactionItem({
-    super.key,
     required this.transaction,
     required this.fancyAccessibility,
   });

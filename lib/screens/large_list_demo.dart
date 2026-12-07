@@ -44,7 +44,6 @@ class _TransactionItem extends StatelessWidget {
   final Transaction transaction;
 
   const _TransactionItem({
-    super.key,
     required this.transaction,
   });
 
@@ -58,7 +57,7 @@ class _TransactionItem extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
           child: Container(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: ListTile(
               leading: const CircleAvatar(backgroundColor: Colors.blue),

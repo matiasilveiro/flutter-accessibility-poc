@@ -47,7 +47,6 @@ class _BalanceAmount extends StatelessWidget {
   final double? letterSpacing;
 
   const _BalanceAmount({
-    super.key,
     required this.amount,
     required this.useCustomFont,
     this.letterSpacing,

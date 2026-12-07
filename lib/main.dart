@@ -18,8 +18,6 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'Accessibility Samples',
       showSemanticsDebugger: false,
-      /// Note: on Flutter 3.19.0 showSemanticsDebugger is not working properly
-      /// without wrapping the widgets with the AccessibilityTools widget.
       theme: ThemeData(
         colorSchemeSeed: Colors.deepPurple,
         visualDensity: VisualDensity.adaptivePlatformDensity,

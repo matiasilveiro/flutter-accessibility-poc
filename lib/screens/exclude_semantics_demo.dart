@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/transaction.dart';
 
 class ExcludeSemanticsDemo extends StatelessWidget {
-  const ExcludeSemanticsDemo({Key? key}) : super(key: key);
+  const ExcludeSemanticsDemo({super.key});
 
   static const String routeName = 'exclude_semantics';
   static const String title = 'Exclude Semantics';
@@ -55,7 +55,6 @@ class _TransactionItem extends StatelessWidget {
   final bool fancyAccessibility;
 
   const _TransactionItem({
-    super.key,
     required this.transaction,
     required this.fancyAccessibility,
   });

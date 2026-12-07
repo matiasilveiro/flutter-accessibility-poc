@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/semantics.dart';
 
 import '../models/transaction.dart';
@@ -36,7 +35,7 @@ class SemanticsHierarchyDemo extends StatelessWidget {
           Semantics(
             sortKey: const OrdinalSortKey(0),
             child: FloatingActionButton(
-              onPressed: _triggerTalkbackMessage,
+              onPressed: () => _triggerTalkbackMessage(context),
               tooltip: 'Say a message out loud',
               child: const Icon(Icons.message),
             ),
@@ -47,8 +46,9 @@ class SemanticsHierarchyDemo extends StatelessWidget {
     );
   }
 
-  void _triggerTalkbackMessage() {
-    SemanticsService.announce(
+  void _triggerTalkbackMessage(BuildContext context) {
+    SemanticsService.sendAnnouncement(
+      View.of(context),
       'This is a triggered TalkBack message',
       TextDirection.ltr,
     );
@@ -59,7 +59,6 @@ class _TransactionItem extends StatelessWidget {
   final Transaction transaction;
 
   const _TransactionItem({
-    super.key,
     required this.transaction,
   });
 

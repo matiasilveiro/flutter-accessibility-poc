@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../previews/accessibility_previews.dart';
+
 class DyslexiaDemo extends StatelessWidget {
   const DyslexiaDemo({super.key});
 
@@ -91,3 +93,6 @@ class _BalanceAmount extends StatelessWidget {
     );
   }
 }
+
+@AccessibilityPreviews(group: 'Dyslexia', includeColorBlindness: true)
+Widget dyslexiaDemoPreview() => const DyslexiaDemo();

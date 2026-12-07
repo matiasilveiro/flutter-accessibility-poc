@@ -18,6 +18,7 @@ In this sample project, you’ll learn how to add basic accessibility elements t
 - Increase readability by choosing eligible fonts, colors, and contrast.
 - Inspect your app using Flutter’s integrated Semantics Debugger.
 - Ensure tappable areas follow the recommended accessibility guidelines.
+- Preview widgets across accessibility configurations (text scaling, high contrast, color blindness, RTL, and local semantics overlays) using Flutter Widget Previews.
 
 *Disclaimer:* Most of the text in this README is extracted
 from [here](https://code.pieces.app/blog/flutter-app-accessibility).
@@ -31,6 +32,7 @@ fvm install
 fvm flutter pub get
 fvm flutter run
 fvm flutter test
+fvm flutter widget-preview start
 ```
 
 ### Built-in Flutter accessibility
@@ -53,6 +55,7 @@ gap.
 ### Useful links
 
 - [Official docs](https://docs.flutter.dev/accessibility-and-localization/accessibility)
+- [Flutter Widget Previews](https://docs.flutter.dev/tools/widget-previewer)
 - [Official best practices article](https://medium.com/flutter-community/creating-inclusive-apps-with-flutter-best-practices-for-accessibility-c7cebe0beb4d)
 - [Kodeco - Flutter Accessibility tutorial](https://www.kodeco.com/35275067-flutter-accessibility-getting-started) (recommended)
 - [Increase your product quality through accessibility](https://victoriagonda.com/talks/a11y-for-product.html)
@@ -251,6 +254,65 @@ true).
 
 Makes sure text fields (TextField, TextFormField, Autocomplete, etc) and inputs (Checkbox, Radio, Switch, etc) have
 semantic labels.
+
+---
+
+## Widget Previews for Accessibility
+
+With Flutter `3.47.8`, you can preview widgets side by side across multiple accessibility configurations using Flutter’s built-in Widget Previewer (`package:flutter/widget_previews.dart`):
+
+```bash
+fvm flutter widget-preview start
+```
+
+Out of the box, `@Preview` supports `textScaleFactor`, `brightness`, `size`, `localizations`, `theme`, and `wrapper`. By extending `MultiPreview`, you can bundle multiple accessibility variants into a single reusable annotation.
+
+### AccessibilityPreviews
+
+`lib/previews/accessibility_previews.dart` defines `AccessibilityPreviews`, a `MultiPreview` annotation that renders a widget across:
+
+- **Default (1.0x)**
+- **Large text (1.5x)** and **Max text (2.0x)** using `textScaleFactor`
+- **Bold + High Contrast** (`boldText: true`, `highContrast: true`, and `ColorScheme.highContrastLight()` / `ColorScheme.highContrastDark()` via `AppPreviewThemeData`)
+- **Dark + Large text (1.5x)**
+- **Deuteranopia (color blindness)** (optional via `includeColorBlindness: true`)
+- **RTL** (optional via `includeRtl: true`)
+
+```dart
+import 'package:flutter/material.dart';
+
+import '../previews/accessibility_previews.dart';
+
+@AccessibilityPreviews(group: 'Dynamic Font', includeRtl: true)
+Widget dynamicFontDemoPreview() => const DynamicFontDemo();
+```
+
+When adding custom `MediaQuery` overrides inside a preview `wrapper`, use `accessibilityMediaQueryWrapper` (which calls `MediaQuery.of(context).copyWith(...)` inside a `Builder`) so the outer `textScaler`, `size`, and `platformBrightness` injected by the Widget Previewer are preserved:
+
+```dart
+@Preview(name: 'Reduced Motion', wrapper: reducedMotionWrapper)
+Widget myPreview() => const MyWidget();
+
+Widget reducedMotionWrapper(Widget child) => accessibilityMediaQueryWrapper(
+  child,
+  disableAnimations: true,
+);
+```
+
+### Local Semantics Previews
+
+> **Note:** Flutter's built-in `SemanticsDebugger` and `AccessibilityTools` read from the root window semantics tree and global coordinates, so wrapping an individual `@Preview` with them paints the entire Widget Previewer UI rather than the isolated widget card.
+
+To inspect semantics inside individual previews, `lib/previews/local_semantics_debugger.dart` provides `LocalSemanticsDebugger` and the `@SemanticsPreviews` `MultiPreview` annotation. Each annotated widget is rendered side by side in two cards: **Visual** and **Semantics Overlay** (scoped strictly to the previewed widget's subtree).
+
+```dart
+import 'package:flutter/material.dart';
+
+import '../previews/local_semantics_debugger.dart';
+
+@SemanticsPreviews(group: 'Exclude Semantics')
+Widget excludeSemanticsDemoPreview() => const ExcludeSemanticsDemo();
+```
 
 --- 
 

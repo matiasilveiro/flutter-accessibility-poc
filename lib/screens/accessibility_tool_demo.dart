@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../previews/accessibility_previews.dart';
+
 class AccessibilityToolDemo extends StatelessWidget {
   const AccessibilityToolDemo({super.key});
 
@@ -118,3 +120,9 @@ class CheckboxRow extends StatelessWidget {
     );
   }
 }
+
+@AccessibilityPreviews(
+  group: 'Accessibility Tool Showcase',
+  includeColorBlindness: true,
+)
+Widget accessibilityToolDemoPreview() => const AccessibilityToolDemo();

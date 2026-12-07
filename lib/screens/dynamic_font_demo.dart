@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../previews/accessibility_previews.dart';
+
 class DynamicFontDemo extends StatelessWidget {
   const DynamicFontDemo({super.key});
 
@@ -55,3 +57,6 @@ class DynamicFontDemo extends StatelessWidget {
     );
   }
 }
+
+@AccessibilityPreviews(group: 'Dynamic Font', includeRtl: true)
+Widget dynamicFontDemoPreview() => const DynamicFontDemo();

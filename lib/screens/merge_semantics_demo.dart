@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/transaction.dart';
+import '../previews/local_semantics_debugger.dart';
 
 class MergeSemanticsDemo extends StatelessWidget {
   const MergeSemanticsDemo({super.key});
@@ -92,3 +93,6 @@ class _TransactionItem extends StatelessWidget {
     );
   }
 }
+
+@SemanticsPreviews(group: 'Merge Semantics')
+Widget mergeSemanticsDemoPreview() => const MergeSemanticsDemo();
